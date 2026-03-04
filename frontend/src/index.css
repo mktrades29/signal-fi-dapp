@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-base: #030708;
+  --bg-surface: #080e13;
+  --bg-elevated: #0d1820;
+  --accent: #f97316;
+  --accent-bright: #fb923c;
+  --accent-dim: rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.25);
+  --accent-glow: rgba(249, 115, 22, 0.4);
+  --gain: #22c55e;
+  --gain-dim: rgba(34, 197, 94, 0.12);
+  --loss: #ef4444;
+  --text-primary: #e8e8e8;
+  --text-secondary: #4a5568;
+  --border: rgba(255, 255, 255, 0.04);
+  --border-bright: rgba(255, 255, 255, 0.08);
+  --cyan: #06b6d4;
+  --cyan-dim: rgba(6, 182, 212, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-retro { font-family: 'Press Start 2P', monospace; }
+
+/* ═══ Scrollbar ═══ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent-border); }
+
+/* ═══ CRT Scanline Overlay ═══ */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* ═══ Animated Grid Background ═══ */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(249, 115, 22, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 115, 22, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+}
+
+.grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 600px 400px at 50% 0%, rgba(249, 115, 22, 0.04), transparent);
+}
+
+/* ═══ Glitch Text Effect ═══ */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 88% 0); transform: translate(-2px, 0); }
+  20% { clip-path: inset(30% 0 40% 0); transform: translate(2px, 0); }
+  40% { clip-path: inset(60% 0 10% 0); transform: translate(-1px, 0); }
+  60% { clip-path: inset(10% 0 70% 0); transform: translate(1px, 0); }
+  80% { clip-path: inset(80% 0 0% 0); transform: translate(-2px, 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(88% 0 0 0); transform: translate(2px, 0); }
+  20% { clip-path: inset(40% 0 30% 0); transform: translate(-2px, 0); }
+  40% { clip-path: inset(10% 0 60% 0); transform: translate(1px, 0); }
+  60% { clip-path: inset(70% 0 10% 0); transform: translate(-1px, 0); }
+  80% { clip-path: inset(0% 0 80% 0); transform: translate(2px, 0); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--cyan);
+  animation: glitch-1 3s infinite linear;
+  opacity: 0.6;
+}
+
+.glitch-text::after {
+  color: var(--accent);
+  animation: glitch-2 3s infinite linear;
+  animation-delay: 0.1s;
+  opacity: 0.6;
+}
+
+/* ═══ Glow Card ═══ */
+.glow-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--accent-border), transparent 40%, transparent 60%, var(--accent-border));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.06), inset 0 0 30px rgba(249, 115, 22, 0.02);
+}
+
+/* ═══ Accent Glow Card ═══ */
+.glow-card-accent {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.05), inset 0 0 20px rgba(249, 115, 22, 0.02);
+}
+
+.glow-card-accent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ═══ Pulse Dot ═══ */
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ═══ Radar Sweep ═══ */
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes radar-ping {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes radar-ring-expand {
+  0% { transform: scale(0.3); opacity: 0.8; border-color: var(--accent); }
+  100% { transform: scale(1); opacity: 0; border-color: transparent; }
+}
+
+/* ═══ Floating Particles ═══ */
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+/* ═══ Text Glow ═══ */
+.text-glow {
+  text-shadow: 0 0 10px var(--accent-glow), 0 0 40px rgba(249, 115, 22, 0.15);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.4), 0 0 40px rgba(34, 197, 94, 0.15);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.15);
+}
+
+/* ═══ Signal Bars Animation ═══ */
+@keyframes signal-bar-1 { 0%, 30%, 100% { height: 4px; } 15% { height: 12px; } }
+@keyframes signal-bar-2 { 0%, 40%, 100% { height: 4px; } 25% { height: 16px; } }
+@keyframes signal-bar-3 { 0%, 50%, 100% { height: 4px; } 35% { height: 20px; } }
+@keyframes signal-bar-4 { 0%, 60%, 100% { height: 4px; } 45% { height: 14px; } }
+
+/* ═══ Typewriter ═══ */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  0%, 100% { border-color: var(--accent); }
+  50% { border-color: transparent; }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--accent);
+  animation: typewriter 2s steps(30) forwards, blink-caret 0.8s step-end infinite;
+}
+
+/* ═══ Slide / Fade Animations ═══ */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+.animate-slide-right { animation: slide-in-right 0.5s ease-out forwards; }
+.animate-fade { animation: fade-in 0.6s ease-out forwards; }
+.animate-scale { animation: scale-in 0.4s ease-out forwards; }
+
+/* ═══ Stagger children ═══ */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ═══ Button Press ═══ */
+.btn-press {
+  transition: all 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* ═══ Horizontal Scrolling Ticker ═══ */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+/* ═══ Number Flash on Update ═══ */
+@keyframes number-flash {
+  0% { background-color: rgba(249, 115, 22, 0.2); }
+  100% { background-color: transparent; }
+}
+
+.number-flash {
+  animation: number-flash 0.6s ease-out;
+}
