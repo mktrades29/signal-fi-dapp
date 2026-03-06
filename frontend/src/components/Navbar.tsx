@@ -14,6 +14,7 @@ export function Navbar({ wallet, onConnect, onDisconnect, activeTab, onTabChange
 
   return (
     <nav
+      aria-label="Main navigation"
       className="w-full border-b flex items-center justify-between px-6 h-14 relative z-10"
       style={{
         background: 'rgba(5, 7, 8, 0.9)',
@@ -35,10 +36,12 @@ export function Navbar({ wallet, onConnect, onDisconnect, activeTab, onTabChange
         <div className="w-px h-6" style={{ background: 'var(--border-bright)' }} />
 
         {/* Tabs */}
-        <div className="flex gap-1">
+        <div className="flex gap-1" role="tablist" aria-label="Protocol sections">
           {(['otc', 'staking'] as const).map((tab) => (
             <button
               key={tab}
+              role="tab"
+              aria-selected={activeTab === tab}
               onClick={() => onTabChange(tab)}
               className="btn-press px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest transition-all duration-200 relative"
               style={{
@@ -73,6 +76,7 @@ export function Navbar({ wallet, onConnect, onDisconnect, activeTab, onTabChange
         {wallet ? (
           <button
             onClick={onDisconnect}
+            aria-label="Disconnect wallet"
             className="btn-press font-mono text-[11px] px-4 py-1.5 border transition-all group relative overflow-hidden"
             style={{
               background: 'var(--bg-elevated)',
@@ -88,6 +92,7 @@ export function Navbar({ wallet, onConnect, onDisconnect, activeTab, onTabChange
         ) : (
           <button
             onClick={onConnect}
+            aria-label="Connect wallet"
             className="btn-press text-[10px] font-bold uppercase tracking-widest px-5 py-2 transition-all relative overflow-hidden group"
             style={{ background: 'var(--accent)', color: '#000' }}
           >

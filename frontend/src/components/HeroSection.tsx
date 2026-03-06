@@ -67,6 +67,7 @@ export function HeroSection({ onEnter, wallet, onConnect }: Props) {
       <div className="flex items-center gap-4 animate-fade" style={{ animationDelay: '1.2s', animationFillMode: 'both' }}>
         <button
           onClick={onEnter}
+          aria-label="Launch the SignalFi application"
           className="btn-press group relative px-8 py-3 text-xs font-bold uppercase tracking-widest overflow-hidden"
           style={{ background: 'var(--accent)', color: '#000' }}
         >
@@ -80,6 +81,7 @@ export function HeroSection({ onEnter, wallet, onConnect }: Props) {
         {!wallet && (
           <button
             onClick={onConnect}
+            aria-label="Connect wallet"
             className="btn-press px-8 py-3 text-xs font-bold uppercase tracking-widest border transition-all hover:border-orange-500/50"
             style={{ background: 'transparent', color: 'var(--accent)', borderColor: 'var(--accent-border)' }}
           >

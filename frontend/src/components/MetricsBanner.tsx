@@ -54,6 +54,8 @@ function AnimCounter({ value, suffix }: { value: string; suffix?: string }) {
 export function MetricsBanner() {
   return (
     <div
+      role="banner"
+      aria-label="Protocol metrics"
       className="w-full border-b relative z-10"
       style={{
         background: 'rgba(8, 14, 19, 0.95)',
