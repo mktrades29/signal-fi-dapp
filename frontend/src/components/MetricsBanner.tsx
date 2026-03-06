@@ -10,11 +10,11 @@ interface Metric {
 }
 
 const metrics: Metric[] = [
-  { label: 'TVL', value: '1,247,830', suffix: '$', change: '+12.4%', up: true, icon: '&#9650;' },
-  { label: 'OTC VOL 24H', value: '452,100', suffix: '$', change: '+8.7%', up: true, icon: '&#9654;' },
-  { label: 'STAKING APY', value: '14.2', suffix: '%', up: true, icon: '&#9733;' },
-  { label: 'TOTAL TRADES', value: '1,847', change: '+23', up: true, icon: '&#9632;' },
-  { label: 'STAKERS', value: '312', change: '+5', up: true, icon: '&#9679;' },
+  { label: 'TVL', value: '1,247,830', suffix: '$', change: '+12.4%', up: true, icon: '\u25B2' },
+  { label: 'OTC VOL 24H', value: '452,100', suffix: '$', change: '+8.7%', up: true, icon: '\u25B6' },
+  { label: 'STAKING APY', value: '14.2', suffix: '%', up: true, icon: '\u2605' },
+  { label: 'TOTAL TRADES', value: '1,847', change: '+23', up: true, icon: '\u25A0' },
+  { label: 'STAKERS', value: '312', change: '+5', up: true, icon: '\u25CF' },
 ]
 
 // Animated counter that counts up from 0
@@ -74,8 +74,9 @@ export function MetricsBanner() {
             <span
               className="text-[8px]"
               style={{ color: 'var(--accent)', opacity: 0.5 }}
-              dangerouslySetInnerHTML={{ __html: m.icon }}
-            />
+            >
+              {m.icon}
+            </span>
 
             <span className="text-[9px] uppercase tracking-widest" style={{ color: 'var(--text-secondary)' }}>
               {m.label}
