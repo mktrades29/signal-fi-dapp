@@ -139,6 +139,7 @@ export function StakingVault({ wallet }: Props) {
                     placeholder="0.00"
                     value={stakeAmount}
                     onChange={e => setStakeAmount(e.target.value)}
+                    aria-label="Amount of $MOTO to stake"
                     className="font-mono text-base px-3 py-2.5 bg-transparent w-full outline-none"
                     style={{ color: 'var(--text-primary)' }}
                   />
@@ -164,6 +165,7 @@ export function StakingVault({ wallet }: Props) {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   disabled={!wallet || !stakeAmount}
+                  aria-label="Stake $MOTO tokens"
                   className="btn-press py-3 text-[9px] font-bold uppercase tracking-widest transition-all disabled:opacity-20 group relative overflow-hidden"
                   style={{ background: 'var(--accent)', color: '#000' }}
                 >
@@ -172,6 +174,7 @@ export function StakingVault({ wallet }: Props) {
                 </button>
                 <button
                   disabled={!wallet}
+                  aria-label="Unstake $MOTO tokens"
                   className="btn-press py-3 text-[9px] font-bold uppercase tracking-widest transition-all disabled:opacity-20 border"
                   style={{ background: 'transparent', color: 'var(--text-secondary)', borderColor: 'var(--border-bright)' }}
                 >
@@ -223,6 +226,7 @@ export function StakingVault({ wallet }: Props) {
               <button
                 disabled={!wallet}
                 onClick={handleCompound}
+                aria-label="Trigger auto-compound to distribute vault fees to stakers"
                 className="btn-press w-full py-3.5 text-[9px] font-bold uppercase tracking-widest transition-all disabled:opacity-20 relative overflow-hidden group"
                 style={{
                   background: compoundSuccess ? 'var(--gain)' : isCompounding ? 'var(--bg-elevated)' : 'var(--accent)',

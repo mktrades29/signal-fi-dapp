@@ -237,6 +237,7 @@ export function OTCDesk({ wallet }: Props) {
                   <select
                     value={sellToken}
                     onChange={e => setSellToken(e.target.value)}
+                    aria-label="Token to sell"
                     className="font-mono text-xs px-3 py-2 border w-24 appearance-none cursor-pointer"
                     style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-bright)', color: 'var(--text-primary)' }}
                   >
@@ -249,6 +250,7 @@ export function OTCDesk({ wallet }: Props) {
                     placeholder="0.00"
                     value={sellAmount}
                     onChange={e => setSellAmount(e.target.value)}
+                    aria-label="Amount to sell"
                     className="font-mono text-sm px-3 py-2 border w-full outline-none transition-all focus:border-orange-500/40"
                     style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-bright)', color: 'var(--text-primary)' }}
                   />
@@ -274,6 +276,7 @@ export function OTCDesk({ wallet }: Props) {
                   <select
                     value={buyToken}
                     onChange={e => setBuyToken(e.target.value)}
+                    aria-label="Token to receive"
                     className="font-mono text-xs px-3 py-2 border w-24 appearance-none cursor-pointer"
                     style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-bright)', color: 'var(--text-primary)' }}
                   >
@@ -286,6 +289,7 @@ export function OTCDesk({ wallet }: Props) {
                     placeholder="0.00"
                     value={buyAmount}
                     onChange={e => setBuyAmount(e.target.value)}
+                    aria-label="Amount to receive"
                     className="font-mono text-sm px-3 py-2 border w-full outline-none transition-all focus:border-orange-500/40"
                     style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-bright)', color: 'var(--text-primary)' }}
                   />
@@ -314,6 +318,7 @@ export function OTCDesk({ wallet }: Props) {
                 </div>
                 <button
                   disabled={!wallet || !sellAmount || !buyAmount}
+                  aria-label="Create OTC order"
                   className="btn-press w-full py-3 text-[9px] font-bold uppercase tracking-widest transition-all disabled:opacity-20 relative overflow-hidden group"
                   style={{ background: wallet ? 'var(--accent)' : 'var(--bg-elevated)', color: wallet ? '#000' : 'var(--text-secondary)' }}
                 >
