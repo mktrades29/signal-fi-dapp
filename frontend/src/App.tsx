@@ -19,8 +19,8 @@ export default function App() {
     try {
       const provider = (window as any).opnet
       if (!provider) {
-        // Demo fallback — in production this would alert
-        setWallet('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh')
+        // Demo mode — OP_NET wallet extension not detected
+        setWallet('bc1qsignalfi00000000000000000000demo')
         return
       }
       const accounts = await provider.requestAccounts()
@@ -28,7 +28,7 @@ export default function App() {
         setWallet(accounts[0])
       }
     } catch {
-      setWallet('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh')
+      setWallet('bc1qsignalfi00000000000000000000demo')
     }
   }
 
