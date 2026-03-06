@@ -62,9 +62,9 @@ export function ProtocolStats() {
         <div className="space-y-1.5 pt-2 border-t" style={{ borderColor: 'var(--border)' }}>
           <div className="text-[8px] uppercase tracking-widest mb-2" style={{ color: 'var(--text-secondary)' }}>Contracts</div>
           {[
-            { name: 'OTC Escrow', addr: '0x7a3f...e821' },
-            { name: 'Revenue Vault', addr: '0x4b2c...9f34' },
-            { name: 'Staking', addr: '0x9d1e...3a67' },
+            { name: 'OTC Escrow', addr: 'bc1q...e821' },
+            { name: 'Revenue Vault', addr: 'bc1q...9f34' },
+            { name: 'Staking', addr: 'bc1q...3a67' },
           ].map(c => (
             <div key={c.name} className="flex items-center justify-between">
               <span className="text-[9px]" style={{ color: 'var(--text-secondary)' }}>{c.name}</span>
